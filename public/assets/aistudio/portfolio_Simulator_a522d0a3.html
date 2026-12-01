@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Mind Over Markets | Project 1B | Jay Sharma | Zetheta</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<style>
+:root{--pu:#6C3483;--lpu:#F5EEF8;--pud:#4A235A;--te:#1A5276;--lte:#EBF5FB;--gr:#1D6A39;--lgr:#EAFAF1;--am:#7D6608;--lam:#FEF9E7;--re:#922B21;--lre:#FDEDEC;--ga:#F8F9FA;--mg:#E9ECEF;--tx:#1C2833;--ts:#566573;--wh:#FFFFFF;--bd:#DEE2E6;--sh:0 2px 8px rgba(0,0,0,.08)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',Arial,sans-serif;background:#F0F2F5;color:var(--tx)}
+.hdr{background:var(--pud)}
+.htop{background:var(--pu);padding:14px 24px;display:flex;align-items:center;gap:14px}
+.hlogo{width:40px;height:40px;border-radius:10px;background:rgba(255,255,255,.15);display:flex;align-items:center;justify-content:center;font-size:20px}
+.htitle{font-size:19px;font-weight:700;color:#fff}
+.hsub{font-size:11px;color:rgba(255,255,255,.7);margin-top:1px}
+.hbadge{margin-left:auto;background:rgba(255,255,255,.15);padding:5px 12px;border-radius:20px;font-size:11px;color:#fff;white-space:nowrap}
+.nav{background:var(--pud);display:flex;padding:0 24px;border-bottom:1px solid rgba(255,255,255,.1)}
+.nb{padding:11px 16px;font-size:13px;font-weight:500;color:rgba(255,255,255,.6);border:none;background:transparent;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-1px;transition:all .2s;font-family:inherit}
+.nb:hover{color:#fff}
+.nb.on{color:#fff;border-bottom-color:#E8DAEF}
+.main{max-width:1100px;margin:0 auto;padding:22px 18px}
+.panel{display:none}.panel.on{display:block}
+.card{background:#fff;border-radius:12px;padding:18px 20px;margin-bottom:14px;box-shadow:var(--sh);border:1px solid var(--bd)}
+.ctitle{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--ts);margin-bottom:12px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+@media(max-width:680px){.g2,.g4{grid-template-columns:1fr}.g3{grid-template-columns:1fr 1fr}}
+.stat{background:var(--ga);border-radius:10px;padding:13px 15px}
+.slbl{font-size:11px;color:var(--ts);margin-bottom:4px}
+.sval{font-size:21px;font-weight:700;color:var(--tx);line-height:1.1}
+.ssub{font-size:11px;color:var(--ts);margin-top:2px}
+.slrow{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.slrow label{font-size:13px;color:var(--ts);min-width:148px}
+.slrow input[type=range]{flex:1;accent-color:var(--pu)}
+.slrow span{font-size:13px;font-weight:700;color:var(--tx);min-width:42px;text-align:right}
+.badge{display:inline-flex;align-items:center;font-size:11px;font-weight:700;padding:3px 9px;border-radius:20px}
+.br{background:var(--lre);color:var(--re)}
+.ba{background:var(--lam);color:var(--am)}
+.bg{background:var(--lgr);color:var(--gr)}
+.bp{background:var(--lpu);color:var(--pu)}
+.bt{background:var(--lte);color:var(--te)}
+.gwrap{height:8px;background:var(--mg);border-radius:4px;overflow:hidden;margin:4px 0 9px}
+.gfill{height:100%;border-radius:4px;transition:width .4s}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.chip{padding:8px 15px;border:1.5px solid var(--bd);border-radius:25px;cursor:pointer;font-size:13px;font-weight:500;color:var(--ts);background:#fff;transition:all .2s}
+.chip:hover{border-color:var(--pu);color:var(--pu)}
+.chip.on{border-color:var(--pu);background:var(--lpu);color:var(--pu)}
+.avi{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;flex-shrink:0}
+.dlg{min-height:150px;padding:4px 0;margin-bottom:12px}
+.bub{padding:10px 13px;border-radius:12px;margin-bottom:8px;font-size:13px;line-height:1.6;max-width:88%}
+.bcl{background:var(--ga);color:var(--tx);margin-right:auto;border-bottom-left-radius:3px}
+.bad{background:var(--lpu);color:var(--pud);margin-left:auto;border-bottom-right-radius:3px}
+.blbl{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;margin-bottom:3px;color:var(--ts)}
+.cbtn{width:100%;text-align:left;padding:10px 13px;border:1.5px solid var(--bd);border-radius:10px;background:#fff;color:var(--tx);font-size:13px;cursor:pointer;margin-bottom:7px;font-family:inherit;line-height:1.5;transition:all .15s}
+.cbtn:hover:not(:disabled){border-color:var(--pu);background:var(--lpu)}
+.cbtn.ok{border-color:var(--gr);background:var(--lgr);color:var(--gr)}
+.cbtn.ng{border-color:var(--re);background:var(--lre);color:var(--re)}
+.cbtn:disabled{cursor:default}
+.fb{padding:10px 13px;border-radius:10px;font-size:13px;line-height:1.6;margin-top:9px}
+.fb.ok{background:var(--lgr);color:var(--gr)}
+.fb.ng{background:var(--lre);color:var(--re)}
+.ins{border-left:3px solid var(--pu);padding:10px 13px;background:var(--lpu);border-radius:0 8px 8px 0;font-size:13px;line-height:1.6;color:var(--tx);margin-top:12px}
+.ins strong{color:var(--pu)}
+.erow{margin-bottom:9px}
+.elr{display:flex;justify-content:space-between;font-size:12px;color:var(--ts);margin-bottom:3px}
+.elr span:last-child{font-weight:700;color:var(--tx)}
+.ivitem{display:flex;gap:9px;padding:8px 0;border-bottom:1px solid var(--bd);align-items:flex-start}
+.ivitem:last-child{border-bottom:none}
+.achitem{display:flex;align-items:center;gap:11px;padding:8px 0;border-bottom:1px solid var(--bd)}
+.achitem:last-child{border-bottom:none}
+.achitem.lk{opacity:.38}
+.lrow{display:flex;gap:11px;padding:9px 0;border-bottom:1px solid var(--bd);align-items:center}
+.ldot{width:29px;height:29px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0}
+.ldot.dn{background:var(--pu);color:#fff}
+.ldot.cu{background:var(--lpu);color:var(--pu);border:2px solid var(--pu)}
+.ldot.lk{background:var(--mg);color:var(--ts)}
+.dnote{background:var(--lpu);border:1px solid #D2B4DE;border-radius:10px;padding:13px 16px;margin-bottom:18px;font-size:13px;color:var(--pud);line-height:1.6}
+.biascard{border:1px solid var(--bd);border-radius:10px;padding:11px 13px;margin-bottom:9px}
+</style>
+</head>
+<body>
+<div class="hdr">
+  <div class="htop">
+    <div class="hlogo">🧠</div>
+    <div><div class="htitle">Mind Over Markets</div><div class="hsub">The Behavioral Coaching Challenge · Project 1B Working Prototype</div></div>
+    <div class="hbadge">Jay Sharma · Zetheta · June 2026</div>
+  </div>
+  <div class="nav">
+    <button class="nb on" onclick="gt('bias')">🔍 Bias Profiler</button>
+    <button class="nb" onclick="gt('coach')">💬 Coach a Client</button>
+    <button class="nb" onclick="gt('crisis')">⚡ Crisis Simulation</button>
+    <button class="nb" onclick="gt('prof')">🏆 My Profile</button>
+  </div>
+</div>
+<div class="main">
+<div class="dnote"><strong>📎 Project 1B Submission — Working Prototype:</strong> Open this HTML file in any browser (Chrome / Edge / Firefox). No internet needed. Demonstrates all core simulation mechanics: bias profiling, client coaching dialogues with CALM/WRAP frameworks, crisis intervention engine, and 7-level career progression. Submitted alongside <strong>MASTER_Project1B_JaySharma.docx</strong>.</div>
+
+<!-- BIAS PROFILER -->
+<div class="panel on" id="p-bias">
+  <div class="g2">
+    <div>
+      <div class="card">
+        <div class="ctitle">⚙️ Set your bias levels</div>
+        <div class="slrow"><label>Loss aversion</label><input type="range" id="sla" min="1" max="10" value="7" oninput="ub()"><span id="vla">7</span></div>
+        <div class="slrow"><label>Overconfidence</label><input type="range" id="soc" min="1" max="10" value="4" oninput="ub()"><span id="voc">4</span></div>
+        <div class="slrow"><label>Herding tendency</label><input type="range" id="she" min="1" max="10" value="5" oninput="ub()"><span id="vhe">5</span></div>
+        <div class="slrow"><label>Recency bias</label><input type="range" id="sre" min="1" max="10" value="6" oninput="ub()"><span id="vre">6</span></div>
+        <div class="slrow"><label>Anchoring</label><input type="range" id="san" min="1" max="10" value="5" oninput="ub()"><span id="van">5</span></div>
+        <div class="slrow"><label>Confirmation bias</label><input type="range" id="scf" min="1" max="10" value="4" oninput="ub()"><span id="vcf">4</span></div>
+      </div>
+      <div class="card" id="bpc"></div>
+    </div>
+    <div>
+      <div class="g2" id="bstats" style="margin-bottom:13px"></div>
+      <div class="card"><div class="ctitle">📊 Breakdown & interventions</div><div id="blist"></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- COACH -->
+<div class="panel" id="p-coach">
+  <div class="chips">
+    <div class="chip on" id="chp" onclick="sc('priya')">😰 Priya — Loss averse</div>
+    <div class="chip" id="chr" onclick="sc('rajesh')">📈 Rajesh — Overconfident</div>
+    <div class="chip" id="chv" onclick="sc('vikram')">😱 Vikram & Anjali — Panic</div>
+  </div>
+  <div class="g2">
+    <div>
+      <div class="card" id="cinfo"></div>
+      <div class="card"><div class="ctitle">❤️ Emotional state</div><div id="ebars"></div></div>
+    </div>
+    <div>
+      <div class="card">
+        <div class="ctitle">💬 Coaching session</div>
+        <div class="dlg" id="dlg"></div>
+        <div class="ctitle" style="margin-top:8px">🖱️ Your response</div>
+        <div id="choices"></div>
+        <div id="fbbox"></div>
+        <div id="sdone" style="display:none" class="ins"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CRISIS -->
+<div class="panel" id="p-crisis">
+  <div class="g2">
+    <div>
+      <div class="card">
+        <div class="ctitle">📉 Crisis parameters</div>
+        <div class="slrow"><label>Market decline %</label><input type="range" id="scr" min="5" max="50" value="30" oninput="uc()"><span id="vcr">30%</span></div>
+        <div class="slrow"><label>Client panic level</label><input type="range" id="spk" min="1" max="10" value="7" oninput="uc()"><span id="vpk">7/10</span></div>
+        <div class="slrow"><label>Advisor trust level</label><input type="range" id="str2" min="1" max="10" value="6" oninput="uc()"><span id="vtr">6/10</span></div>
+        <div class="slrow"><label>Years to goal</label><input type="range" id="syg" min="1" max="30" value="15" oninput="uc()"><span id="vyg">15yr</span></div>
+      </div>
+      <div class="g2" id="cstats" style="gap:10px;margin-bottom:13px"></div>
+      <div class="card"><div class="ctitle">🛠️ Recommended interventions</div><div id="civs"></div></div>
+    </div>
+    <div>
+      <div class="card">
+        <div class="ctitle">📊 Historical crash recovery times</div>
+        <div style="position:relative;height:210px"><canvas id="rcChart"></canvas></div>
+        <div style="font-size:11px;color:var(--ts);margin-top:8px">Key coaching message: every major market crash in history has fully recovered. Present this chart during client crisis calls.</div>
+      </div>
+      <div class="ins" id="cins"></div>
+    </div>
+  </div>
+</div>
+
+<!-- PROFILE -->
+<div class="panel" id="p-prof">
+  <div class="g4" id="pstats" style="margin-bottom:14px"></div>
+  <div class="g2">
+    <div class="card"><div class="ctitle">🎯 Coaching competency</div><div style="position:relative;height:250px"><canvas id="rChart"></canvas></div></div>
+    <div class="card"><div class="ctitle">🏆 Achievements</div><div id="achs"></div></div>
+  </div>
+  <div class="card"><div class="ctitle">📈 Career levels</div><div id="lvls"></div></div>
+</div>
+</div>
+
+<script>
+let aC='priya',cStep=0,tQ=0,cQ=0,rcChart=null,rChart=null;
+const CL={
+  priya:{name:'Priya Sharma',age:35,job:'IT Professional',city:'Bengaluru',pf:'₹25 lakh',goal:'Retirement in 25 years',bl:'Loss aversion 8/10',be:'Recency bias · Anchoring',in:'PS',co:'#922B21',bg:'#FDEDEC',fe:82,gr:20,cn:35,tr:65,st:75,
+    dlg:[{w:'cl',t:'My portfolio is down ₹4.5 lakhs! I cannot take this anymore. Should I move everything to FD?'},{w:'cl',t:'But what if it drops another 20%? I feel sick every time I open the app. My money is disappearing.'},{w:'cl',t:'I read that we are heading into a recession. Maybe I should move 50% out?'}],
+    ch:[[{t:'A) "Yes, FD is safer. Let\'s protect what you have."',ok:false,fb:'❌ Wrong. Validates panic selling — locks in the loss and misses the recovery. This is the most costly advisor error.'},{t:'B) "I understand the stress. Let\'s look at what your portfolio needs to do in 25 years, not today."',ok:true,fb:'✅ Correct! Reframes from portfolio value to goal progress. Activates System 2. CALM framework: Clarify + Maintain.'},{t:'C) "Markets always recover. Just stop worrying."',ok:false,fb:'❌ Wrong. Dismisses the emotion without addressing it. Trust drops sharply. Never tell clients not to worry.'}],
+     [{t:'A) "You\'re right to be worried. Let\'s move 50% to safety."',ok:false,fb:'❌ Wrong. Partial capitulation still locks in losses and validates fear-based decision-making.'},{t:'B) "That fear is completely normal — it means you care about your future. Let\'s look at historical recoveries together."',ok:true,fb:'✅ Correct! Validates emotion first (CALM: Listen), then redirects to evidence (CALM: Maintain). Perfect sequence.'},{t:'C) "If you move to FD you\'ll never beat inflation. You cannot afford this."',ok:false,fb:'❌ Wrong. Correct content but delivered as pressure. Client will comply resentfully or look for a new advisor.'}],
+     [{t:'A) "Ignore that article — journalists do not understand markets."',ok:false,fb:'❌ Wrong. Dismisses her source of information and makes her feel foolish. Adversarial dynamic established.'},{t:'B) "Even if a recession comes — which no one can predict — let\'s see what that meant historically for a 25-year investor."',ok:true,fb:'✅ Correct! Acknowledges uncertainty honestly, uses evidence, personalises to her horizon. Confirmation bias antidote done right.'},{t:'C) "Recessions are great buying opportunities! We should invest more."',ok:false,fb:'❌ Wrong. Tone-deaf during active panic. Client needs grounding, not cheerleading that feels disconnected from her reality.'}]]
+  },
+  rajesh:{name:'Rajesh Gupta',age:45,job:'Entrepreneur',city:'Mumbai',pf:'₹1.2 crore',goal:'Retire at 55 (10 years)',bl:'Overconfidence 9/10',be:'Confirmation bias · Illusion of control',in:'RG',co:'#7D6608',bg:'#FEF9E7',fe:15,gr:85,cn:92,tr:55,st:20,
+    dlg:[{w:'cl',t:'I have been in markets 15 years. Last quarter I made 18% — my fund made only 11%. I know when to buy and sell.'},{w:'cl',t:'I want to put 40% into 3 small-cap stocks I\'ve been researching. Very confident about them.'},{w:'cl',t:'You keep talking about diversification. That is for people who do not know what they are doing.'}],
+    ch:[[{t:'A) "Impressive! Let\'s review your stock picks then."',ok:false,fb:'❌ Wrong. Reinforces overconfidence. One quarter of returns is statistically meaningless. You have abandoned your coaching role.'},{t:'B) "Great quarter. Can we look at your 5-year risk-adjusted return vs. the Nifty?"',ok:true,fb:'✅ Correct! Acknowledges the win without inflating it, then introduces longer-term evidence. WRAP: Reality-test assumptions.'},{t:'C) "One good quarter means nothing. Most active investors underperform."',ok:false,fb:'❌ Wrong. Content is correct, delivery is adversarial. Rajesh dismisses it as defensive advisor talk and trust drops.'}],
+     [{t:'A) "Three stocks is risky. Let\'s limit it to one."',ok:false,fb:'❌ Wrong. Arbitrary compromise without evidence. He will do all three without telling you.'},{t:'B) "Tell me your research process. What would need to be true for all 3 to go wrong simultaneously?"',ok:true,fb:'✅ Correct! WRAP: Widen options + Reality-test. Getting Rajesh to articulate the downside engages System 2 without confrontation.'},{t:'C) "I cannot recommend 40% in 3 stocks. That is against my fiduciary duty."',ok:false,fb:'❌ Wrong. Correct position, wrong tactic. Invoking fiduciary duty triggers reactance. He moves the portfolio without you.'}],
+     [{t:'A) "You\'re right — diversification is for people without conviction."',ok:false,fb:'❌ Wrong. Completely abandons your professional responsibility. You have stopped coaching and started validating harmful beliefs.'},{t:'B) "Let\'s run the numbers: what does retirement look like if these 3 stocks fall 50%?"',ok:true,fb:'✅ Correct! Making the downside concrete is the most effective overconfidence intervention. Specific numbers override narrative every time.'},{t:'C) "Markowitz won a Nobel Prize for diversification. You think you know better?"',ok:false,fb:'❌ Wrong. Condescending ego-threat. Rajesh mentally checks out and stops listening entirely.'}]]
+  },
+  vikram:{name:'Vikram & Anjali Desai',age:52,job:'Approaching retirement',city:'Delhi',pf:'₹3.5 crore',goal:'Retire in 3 years',bl:'Panic + Loss aversion 9/10',be:'Recency bias · Herding (neighbour effect)',in:'VD',co:'#6C3483',bg:'#F5EEF8',fe:90,gr:10,cn:20,tr:58,st:95,
+    dlg:[{w:'cl',t:'Markets are down 35%. We retire in 3 years. Vikram wants to sell everything. I want to hold. Please tell us what to do.'},{w:'cl',t:'Our neighbour moved everything to FD after the crash. He says equity is too risky at our age. Are we making a mistake?'},{w:'cl',t:'If this falls another 10% we will have to delay retirement by 5 years. We cannot do that. What is our actual risk?'}],
+    ch:[[{t:'A) "Vikram is right — capital preservation is the priority at your age."',ok:false,fb:'❌ Wrong. Capitulates to panic at precisely the wrong moment. ₹3.5Cr in 60/40 three years before retirement is not automatically wrong.'},{t:'B) "You both made the right call to reach out first. Let\'s look at your funded status before deciding anything."',ok:true,fb:'✅ Correct! Acknowledges both perspectives, creates a pause, redirects to data. Manages couple conflict professionally. CALM: Listen first.'},{t:'C) "Anjali is right. Vikram, trust the process we set up."',ok:false,fb:'❌ Wrong. Taking sides in a couple\'s disagreement destroys trust with Vikram and creates a lasting relationship fracture.'}],
+     [{t:'A) "Your neighbour made a mistake. Do not copy him."',ok:false,fb:'❌ Wrong. Dismissing the neighbour dismisses their anxiety. Address the social proof respectfully, then personalise to their situation.'},{t:'B) "Your neighbour\'s situation may differ from yours. Let\'s calculate your specific funded ratio first."',ok:true,fb:'✅ Correct! Separates their situation from the neighbour\'s (counters herding), then grounds in their specific data. Personalisation beats platitudes.'},{t:'C) "Markets always recover. Your neighbour will regret this."',ok:false,fb:'❌ Wrong. Too generic for a 3-year horizon fear. Predicting the neighbour\'s regret is speculative and unprofessional.'}],
+     [{t:'A) "Honestly a 5-year delay might be necessary. Better safe than sorry."',ok:false,fb:'❌ Wrong. Worst message during active crisis. Confirms their worst fear without data. Will trigger immediate panic selling.'},{t:'B) "Let\'s calculate what another 10% actually means for your plan. The numbers may be more reassuring than you expect."',ok:true,fb:'✅ Correct! Converts fear into a solvable problem. Most panicking clients imagine worse scenarios than reality. Data is genuinely calming. CALM: Clarify.'},{t:'C) "Stop checking your portfolio every day — it is making things worse."',ok:false,fb:'❌ Wrong. True, but telling someone to stop being anxious does not make them less anxious. Address the root cause first.'}]]
+  }
+};
+
+function gt(t){
+  document.querySelectorAll('.nb').forEach((b,i)=>b.classList.toggle('on',['bias','coach','crisis','prof'][i]===t));
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('on'));
+  document.getElementById('p-'+t).classList.add('on');
+  if(t==='crisis') initCrisis();
+  if(t==='prof') renderProf();
+}
+
+function ub(){
+  const ids=['la','oc','he','re','an','cf'];
+  const vs=ids.map(id=>{const v=+document.getElementById('s'+id).value;document.getElementById('v'+id).textContent=v;return v;});
+  const[la,oc,he,re,an,cf]=vs;
+  const ov=Math.round((la+oc+he+re+an+cf)/6*10);
+  const di=Math.max(10,100-ov*4);
+  const gp=((la*.3+oc*.25+he*.2+re*.15+(an+cf)*.05)/10*3.84).toFixed(1);
+  const nms=['Loss aversion','Overconfidence','Herding','Recency bias','Anchoring','Confirmation bias'];
+  const dom=nms[vs.indexOf(Math.max(...vs))];
+  document.getElementById('bstats').innerHTML=`
+    <div class="stat"><div class="slbl">Behavioral risk</div><div class="sval">${ov}/100</div><div class="ssub"><span class="badge ${ov>60?'br':ov>40?'ba':'bg'}">${ov>60?'High':ov>40?'Moderate':'Low'}</span></div></div>
+    <div class="stat"><div class="slbl">Discipline score</div><div class="sval">${di}/100</div><div class="ssub">Investment discipline</div></div>
+    <div class="stat"><div class="slbl">Annual behavior gap</div><div class="sval">${gp}%</div><div class="ssub">Est. return drag</div></div>`;
+  document.getElementById('bpc').innerHTML=`<div class="ctitle">👤 Your behavioral profile</div><p style="font-size:13px;color:var(--ts);margin-bottom:9px;line-height:1.6">Primary bias: <strong style="color:var(--pu)">${dom}</strong>. Estimated annual behavior gap: <strong style="color:var(--re)">${gp}%</strong>.<br>Over 25 years this compounds to <strong>₹${(Math.pow(1+parseFloat(gp)/100,25)*100000-100000).toLocaleString('en-IN',{maximumFractionDigits:0})}</strong> on every ₹1 lakh invested.</p><div style="font-size:12px;color:var(--ts)">💡 Coach ${dom.toLowerCase()} first through process-based guardrails and evidence-based reframing.</div>`;
+  const BD=[
+    {n:'Loss aversion',v:la,d:'Losses feel ~2× more intense than equivalent gains. Causes panic selling and holding losers.',tip:'Reframe as goal progress. Pre-commitment contracts. Cooling-off periods.'},
+    {n:'Overconfidence',v:oc,d:'Overestimating predictive ability and control. Leads to excessive trading.',tip:'5-year risk-adjusted track record vs. benchmark. Calibration exercise.'},
+    {n:'Herding',v:he,d:'Following the crowd — creates bubbles and panics.',tip:'Counter with historical crowd performance data at market peaks and troughs.'},
+    {n:'Recency bias',v:re,d:'Extrapolating recent trends indefinitely into future forecasts.',tip:'Historical base rates and long-run return distributions.'},
+    {n:'Anchoring',v:an,d:'Over-relying on first number encountered (e.g., purchase price).',tip:'Shift anchor from cost basis to goal progress and current fundamentals.'},
+    {n:'Confirmation bias',v:cf,d:'Seeking confirming evidence; dismissing contradictory information.',tip:'Pre-mortem analysis. Devil\'s advocate. Structured contrary evidence review.'},
+  ];
+  document.getElementById('blist').innerHTML=BD.map((b,i)=>`<div class="biascard"><div style="display:flex;align-items:center;gap:9px;margin-bottom:5px"><span style="font-size:13px;font-weight:700;color:var(--tx);flex:1">${b.n}</span><span class="badge ${vs[i]>7?'br':vs[i]>4?'ba':'bg'}">${vs[i]}/10</span></div><div style="font-size:12px;color:var(--ts);margin-bottom:6px;line-height:1.5">${b.d}</div><div class="gwrap"><div class="gfill" style="width:${vs[i]*10}%;background:${vs[i]>7?'#E53935':vs[i]>4?'#F57C00':'#2E7D32'}"></div></div><div style="font-size:12px;color:var(--te);background:var(--lte);padding:6px 9px;border-radius:7px;margin-top:4px;line-height:1.5">💡 ${b.tip}</div></div>`).join('');
+}
+
+function sc(c){
+  aC=c;cStep=0;
+  ['priya','rajesh','vikram'].forEach(id=>document.getElementById('ch'+id[0]).classList.toggle('on',id===c));
+  rC();
+}
+function rC(){
+  const cl=CL[aC];
+  document.getElementById('cinfo').innerHTML=`<div class="ctitle">👤 Client profile</div><div style="display:flex;align-items:center;gap:11px;margin-bottom:13px"><div class="avi" style="background:${cl.bg};color:${cl.co}">${cl.in}</div><div><div style="font-size:14px;font-weight:700">${cl.name}</div><div style="font-size:12px;color:var(--ts)">${cl.age} · ${cl.job} · ${cl.city}</div></div></div><div style="font-size:12px;color:var(--ts);margin-bottom:2px">Portfolio: <strong style="color:var(--tx)">${cl.pf}</strong></div><div style="font-size:12px;color:var(--ts);margin-bottom:9px">Goal: ${cl.goal}</div><span class="badge br">${cl.bl}</span><div style="margin-top:7px;font-size:12px;color:var(--ts)">Also: ${cl.be}</div>`;
+  const em=[['Fear',cl.fe,'#E53935'],['Greed',cl.gr,'#F57C00'],['Confidence',cl.cn,'#1565C0'],['Trust in advisor',cl.tr,'#2E7D32'],['Stress',cl.st,'#6A1B9A']];
+  document.getElementById('ebars').innerHTML=em.map(([l,v,c])=>`<div class="erow"><div class="elr"><span>${l}</span><span>${v}%</span></div><div class="gwrap"><div class="gfill" style="width:${v}%;background:${c}"></div></div></div>`).join('');
+  rD();
+}
+function rD(){
+  const cl=CL[aC];
+  const s=Math.min(cStep,cl.dlg.length-1);
+  document.getElementById('dlg').innerHTML=cl.dlg.slice(0,s+1).map(d=>`<div style="margin-bottom:6px"><div class="blbl" style="text-align:${d.w==='ad'?'right':'left'}">${d.w==='cl'?cl.name:'You (Advisor)'}</div><div class="bub ${d.w==='cl'?'bcl':'bad'}">${d.t}</div></div>`).join('');
+  const ch=document.getElementById('choices');
+  const fb=document.getElementById('fbbox');
+  const dn=document.getElementById('sdone');
+  fb.innerHTML='';
+  if(s<cl.ch.length){
+    dn.style.display='none';
+    ch.innerHTML=cl.ch[s].map((c,i)=>`<button class="cbtn" onclick="mc(${i})" id="cb${i}">${c.t}</button>`).join('');
+  }else{
+    ch.innerHTML='';
+    const p=Math.round(cQ/Math.max(tQ,1)*100);
+    dn.style.display='block';
+    dn.innerHTML=`<strong>Session complete!</strong> ${cQ} of ${tQ} interventions correct (${p}% accuracy). ${p>=70?'Strong coaching — ready for Level 4.':'Review CALM framework and retry for a better score.'}`;
+  }
+}
+function mc(idx){
+  const cl=CL[aC];const s=Math.min(cStep,cl.ch.length-1);const ch=cl.ch[s][idx];
+  tQ++;if(ch.ok)cQ++;
+  document.querySelectorAll('.cbtn').forEach((b,i)=>{b.disabled=true;if(i===idx)b.classList.add(ch.ok?'ok':'ng');});
+  document.getElementById('fbbox').innerHTML=`<div class="fb ${ch.ok?'ok':'ng'}">${ch.fb}</div>`;
+  setTimeout(()=>{cStep++;rD();},2300);
+}
+
+function initCrisis(){
+  uc();
+  if(rcChart)rcChart.destroy();
+  rcChart=new Chart(document.getElementById('rcChart').getContext('2d'),{
+    type:'bar',
+    data:{labels:['1987\nBlack Mon','2000–02\nDot-com','2008\nGFC','2015\nChina','2020\nCOVID','India\n2008'],datasets:[{label:'Months to recovery',data:[20,55,49,14,6,18],backgroundColor:'rgba(108,52,131,0.72)',borderColor:'#6C3483',borderWidth:1,borderRadius:4}]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>`${c.parsed.y} months to recover`}}},scales:{x:{ticks:{font:{size:10},color:'#566573'},grid:{display:false}},y:{ticks:{font:{size:10},color:'#566573'},grid:{color:'rgba(0,0,0,.05)'},title:{display:true,text:'Months',font:{size:10},color:'#566573'}}}}
+  });
+}
+function uc(){
+  const cr=+document.getElementById('scr').value;
+  const pk=+document.getElementById('spk').value;
+  const tr=+document.getElementById('str2').value;
+  const yg=+document.getElementById('syg').value;
+  document.getElementById('vcr').textContent=cr+'%';
+  document.getElementById('vpk').textContent=pk+'/10';
+  document.getElementById('vtr').textContent=tr+'/10';
+  document.getElementById('vyg').textContent=yg+'yr';
+  const sr=Math.min(97,Math.max(5,pk*10+cr*.4-tr*5-yg*1.2));
+  const ry=cr<20?1:cr<35?3:cr<45?5:7;
+  const ug=pk>=8?'Critical':pk>=6?'High':pk>=4?'Moderate':'Low';
+  const uc2=pk>=8?'br':pk>=6?'ba':pk>=4?'bt':'bg';
+  document.getElementById('cstats').innerHTML=`<div class="stat"><div class="slbl">Panic-sell risk</div><div class="sval">${Math.round(sr)}%</div><div class="ssub">Client exits portfolio</div></div><div class="stat"><div class="slbl">Urgency</div><div class="sval"><span class="badge ${uc2}">${ug}</span></div><div class="ssub">Action needed now</div></div><div class="stat"><div class="slbl">Recovery estimate</div><div class="sval">${ry}yr</div><div class="ssub">Historical avg −${cr}%</div></div><div class="stat"><div class="slbl">Effectiveness</div><div class="sval">${tr*10}%</div><div class="ssub">Based on trust</div></div>`;
+  const ivs=[];
+  if(pk>=7)ivs.push({ic:'📞',tx:'Call immediately — voice reduces panic 40% more than any text or email.',ba:'Critical',bc:'br'});
+  if(tr<=5)ivs.push({ic:'📜',tx:'Reference past crisis recoveries you navigated together. Personalised history is most persuasive.',ba:'High',bc:'ba'});
+  if(yg>=10)ivs.push({ic:'🎯',tx:`With ${yg} years to goal, show funded ratio — client has more cushion than they think.`,ba:'High',bc:'ba'});
+  if(cr>=25)ivs.push({ic:'📊',tx:`Every BSE Sensex crash >20% has recovered fully within ${ry} years. Show the chart.`,ba:'Medium',bc:'bt'});
+  ivs.push({ic:'📋',tx:'Invoke the Investment Policy Statement: "We wrote this rule for exactly this situation."',ba:'Standard',bc:'bp'});
+  ivs.push({ic:'⏸️',tx:'Offer a 48-hour cooling-off period before any portfolio changes.',ba:'Standard',bc:'bp'});
+  document.getElementById('civs').innerHTML=ivs.map(iv=>`<div class="ivitem"><div style="font-size:17px;flex-shrink:0">${iv.ic}</div><div style="flex:1;font-size:13px;line-height:1.5;color:var(--tx)">${iv.tx}</div><span class="badge ${iv.bc}" style="flex-shrink:0">${iv.ba}</span></div>`).join('');
+  document.getElementById('cins').innerHTML=`<strong>Coaching insight:</strong> At ${pk}/10 panic with ${tr}/10 trust, your priority intervention is ${pk>=7?'<strong>immediate phone call + recovery chart</strong>':'<strong>IPS invocation + funded ratio calculation</strong>'}. ${yg>=15?`${yg} years to goal — client almost certainly does not need to sell, but needs to hear it from you with data.`:'Near-term goal: verify glide path before reassuring.'}`;
+}
+
+function renderProf(){
+  const pct=Math.round(cQ/Math.max(tQ,1)*100);
+  const la=+document.getElementById('sla').value,oc=+document.getElementById('soc').value;
+  const ss=Math.max(20,100-(la+oc)*4);
+  document.getElementById('pstats').innerHTML=`<div class="stat"><div class="slbl">Interventions</div><div class="sval">${tQ}</div><div class="ssub">${cQ} successful</div></div><div class="stat"><div class="slbl">Accuracy</div><div class="sval">${pct||0}%</div><div class="ssub">Coaching effectiveness</div></div><div class="stat"><div class="slbl">Self-awareness</div><div class="sval">${ss}/100</div><div class="ssub">Bias profile score</div></div><div class="stat"><div class="slbl">Career level</div><div class="sval" style="font-size:14px">${pct>=85?'Senior Coach':pct>=65?'Associate Coach':pct>=40?'Apprentice':'Self-Aware'}</div><div class="ssub">Current status</div></div>`;
+  const rd=[Math.min(100,pct+10),Math.min(100,pct+5),Math.min(100,ss),Math.min(100,pct+15),Math.min(100,pct),Math.min(100,ss+10)];
+  if(rChart)rChart.destroy();
+  rChart=new Chart(document.getElementById('rChart').getContext('2d'),{type:'radar',data:{labels:['Bias recognition','Intervention timing','Self-awareness','Crisis coaching','Client retention','Process design'],datasets:[{label:'Your score',data:rd,backgroundColor:'rgba(108,52,131,.12)',borderColor:'#6C3483',borderWidth:2,pointBackgroundColor:'#6C3483',pointRadius:4}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{r:{min:0,max:100,ticks:{stepSize:25,font:{size:9},color:'#566573'},grid:{color:'rgba(0,0,0,.07)'},pointLabels:{font:{size:10},color:'#566573'}}}}});
+  const achs=[{n:'Self-Aware',ic:'🔍',d:'Completed bias profiler',ok:true},{n:'First Save',ic:'🛡️',d:'Prevented client mistake',ok:tQ>=1},{n:'Active Listener',ic:'👂',d:'Identified emotional state',ok:cQ>=1},{n:'Crisis Calm',ic:'⚓',d:'Used crisis simulator',ok:true},{n:'Trusted Voice',ic:'🤝',d:'70%+ accuracy',ok:pct>=70},{n:'Bias Spotter',ic:'🎯',d:'9+ successful interventions',ok:cQ>=9},{n:'Reframer',ic:'🔄',d:'80%+ accuracy',ok:pct>=80},{n:'Loss Aversion Master',ic:'🏅',d:'90%+ accuracy',ok:pct>=90},{n:'Mind Over Markets Master',ic:'🏆',d:'All achievements',ok:pct>=90&&cQ>=9}];
+  document.getElementById('achs').innerHTML=achs.map(a=>`<div class="achitem ${a.ok?'':'lk'}"><div style="font-size:20px">${a.ic}</div><div><div style="font-size:13px;font-weight:700;color:var(--tx)">${a.n}</div><div style="font-size:11px;color:var(--ts)">${a.d}</div></div>${a.ok?'<span class="badge bg" style="margin-left:auto">Earned</span>':'<span style="font-size:11px;color:var(--ts);margin-left:auto">Locked</span>'}</div>`).join('');
+  const lvls=[{n:1,t:'Self-Aware Investor',x:'0–500',d:'Investor mode; bias tools'},{n:2,t:'Behavioral Apprentice',x:'501–1,500',d:'Advisor mode L3; basic coaching'},{n:3,t:'Associate Coach',x:'1,501–3,500',d:'Advisor mode L4; Arena access'},{n:4,t:'Senior Coach',x:'3,501–7,000',d:'Advisor mode L5; advanced tech'},{n:5,t:'Lead Behavioral Coach',x:'7,001–12,000',d:'Advisor mode L6; Sandbox'},{n:6,t:'Behavioral Specialist',x:'12,001–20,000',d:'All features; historical replay'},{n:7,t:'Behavioral Master',x:'20,001+',d:'Leaderboard; scenario creation'}];
+  const cl2=pct>=90?7:pct>=75?5:pct>=60?3:pct>=40?2:1;
+  document.getElementById('lvls').innerHTML=lvls.map(l=>`<div class="lrow"><div class="ldot ${l.n<cl2?'dn':l.n===cl2?'cu':'lk'}">${l.n}</div><div style="flex:1"><div style="font-size:13px;font-weight:${l.n===cl2?700:400};color:var(--tx)">${l.t} ${l.n===cl2?'<span class="badge bp">Current</span>':''}</div><div style="font-size:11px;color:var(--ts)">${l.d}</div></div><div style="font-size:11px;color:var(--ts)">${l.x} XP</div></div>`).join('');
+}
+
+ub();sc('priya');
+</script>
+</body>
+</html>

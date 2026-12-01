@@ -1,0 +1,7 @@
+{
+  "name": "Mind Over Markets - Behavioral Coaching Challenge",
+  "description": "Interactive behavioral coaching challenge and portfolio crisis simulator by Jay Sharma for Project 1B.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
+
